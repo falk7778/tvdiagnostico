@@ -2,9 +2,9 @@
 // CONFIGURAÇÃO DE CHECKOUT (substitua pelos seus links reais)
 // ============================================================
 const CHECKOUT_LINKS = {
-  basico: "",   // Ex: "https://pay.seucheckout.com/basico-9-90"
-  upsell: "",   // Ex: "https://pay.seucheckout.com/completo-14-90"
-  completo: ""  // Ex: "https://pay.seucheckout.com/completo-24-90"
+  basico: "https://pay.cakto.com.br/tt6cbpd",
+  upsell: "https://pay.cakto.com.br/39f5jn7",
+  completo: "https://pay.cakto.com.br/3e6o69i_1496459"
 };
 
 // ============================================================
@@ -73,7 +73,7 @@ function renderPhoneMarquee() {
 
   const cardsHtml = PHONE_FAULTS.map(
     (item) => `
-      <a href="entregavel.html?defeito=${encodeURIComponent(item.id)}" class="phone-fault-card" title="Abrir ${item.title}">
+      <a href="index/index.html?defeito=${encodeURIComponent(item.id)}" class="phone-fault-card" title="Abrir ${item.title}">
         <div class="phone-fault-thumb">${item.svg}</div>
         <div class="phone-fault-info">
           <span class="phone-fault-tag">${item.tag}</span>
@@ -272,7 +272,7 @@ function initModals() {
       </p>
     `;
     infoActionArea.innerHTML = `
-      <a href="entregavel.html?plano=${encodeURIComponent(planKey)}" class="cta-button-primary full-width" style="margin-bottom:10px;">
+      <a href="index/index.html?plano=${encodeURIComponent(planKey)}" class="cta-button-primary full-width" style="margin-bottom:10px;">
         ACESSAR ENTREGÁVEL AGORA →
       </a>
       <button type="button" class="upsell-decline" id="closeCheckoutPreview">Fechar</button>
