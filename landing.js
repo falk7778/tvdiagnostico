@@ -1,3 +1,23 @@
+// RASTREAMENTO: guarda os parâmetros do anúncio e repassa ao checkout
+const TRACKING_KEY = "tracking_params";
+(function saveTracking() {
+  const params = new URLSearchParams(window.location.search);
+  if (!params.has("utm_source") && !params.has("fbclid")) return;
+  try { sessionStorage.setItem(TRACKING_KEY, params.toString()); } catch (e) {}
+})();
+
+function withTracking(link) {
+  const url = new URL(link);
+  let saved = "";
+  try { saved = sessionStorage.getItem(TRACKING_KEY) || ""; } catch (e) {}
+  [saved, window.location.search].forEach(function (query) {
+    new URLSearchParams(query).forEach(function (value, key) {
+      if (/^(utm_|fbclid$|src$|sck$|xcod$)/.test(key)) url.searchParams.set(key, value);
+    });
+  });
+  return url.toString();
+}
+
 // ============================================================
 // CONFIGURAÇÃO DE CHECKOUT (substitua pelos seus links reais)
 // ============================================================
@@ -257,7 +277,7 @@ function initModals() {
   function handleCheckout(planKey, planLabel, priceLabel) {
     const externalUrl = CHECKOUT_LINKS[planKey];
     if (externalUrl) {
-      window.location.href = externalUrl;
+      window.location.href = withTracking(externalUrl);
       return;
     }
 
